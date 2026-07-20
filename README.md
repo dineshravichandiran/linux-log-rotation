@@ -112,7 +112,7 @@ cd docker
 docker compose up --build
 ```
 
-Watch the output — you'll see `app.log` grow, then get shifted to `app.log.1`, then compressed to `app.log.2.gz`, etc., with old copies past the retention count deleted.
+Watch the output — you'll see `app.log` grow, then get rotated to a timestamped copy (e.g. `app.log-20260720-023449`), with older rotations compressed to `.gz` (`delaycompress` leaves the newest rotation uncompressed) and copies past the retention count deleted. In `MODE=custom` (below) the naming is `app.log.1`, `app.log.2.gz`, etc. instead, matching `scripts/rotate_logs.sh`'s scheme.
 
 Switch to the custom script instead of `logrotate`:
 

@@ -4,7 +4,9 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     environment:
-      - MODE=logrotate   # or: custom
+      # Reads MODE from the host shell (e.g. `MODE=custom docker compose up`),
+      # defaulting to logrotate if unset.
+      - MODE=${MODE:-logrotate}
     # Named volume so rotated files survive a container restart and are
     # easy to inspect with: docker compose exec log-rotation-demo sh
     volumes:
