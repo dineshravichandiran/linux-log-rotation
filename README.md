@@ -128,6 +128,22 @@ docker compose exec log-rotation-demo sh -c "ls -la /var/log/myapp"
 
 Stop with `Ctrl+C`, then `docker compose down -v` to remove the demo volume.
 
+## Proof of work
+
+All three paths were run for real in a GitHub Codespace, not just read for syntax. That pass caught two real bugs (inline comments breaking `logrotate`'s parser, and `MODE=custom` being silently ignored) — both fixed and re-verified live. Session output below.
+
+**`logrotate` path — bug found, fixed, and a real rotation verified end-to-end:**
+
+![logrotate config bug found and fixed, then a real 11M log file rotated with correct permissions and dateext naming](screenshots/logrotate-bug-and-fix.png)
+
+**Docker demo — live rotation, plus the `MODE=custom` bug found and fixed:**
+
+![Docker demo rotating a live-growing log file, then MODE=custom found broken and fixed](screenshots/docker-demo-live-and-mode-fix.png)
+
+**Dependency-free bash script — multi-generation rotation and compression verified:**
+
+![rotate_logs.sh correctly rotating, skipping below-threshold files, and compressing older generations](screenshots/rotate-script-verified.png)
+
 ## Choosing between `logrotate` and the custom script
 
 - **Use `logrotate`** for anything running on a normal Linux server/VM — it's battle-tested, handles edge cases (locking, state tracking across reboots, `dateext`) you'd otherwise have to reinvent, and is already scheduled by the OS.
