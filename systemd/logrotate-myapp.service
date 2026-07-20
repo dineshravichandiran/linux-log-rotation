@@ -1,0 +1,13 @@
+# /etc/systemd/system/logrotate-myapp.service
+#
+# Runs the custom rotate_logs.sh script once. Paired with
+# logrotate-myapp.timer for scheduling. This is an alternative to
+# cron for systems that manage scheduled jobs via systemd timers.
+
+[Unit]
+Description=Rotate myapp logs
+Wants=logrotate-myapp.timer
+
+[Service]
+Type=oneshot
+ExecStart=/opt/linux-log-rotation/scripts/rotate_logs.sh -f /var/log/myapp/app.log -s 10M -n 14 -c

@@ -1,0 +1,17 @@
+# Alternative to the systemd timer: schedule the custom script via cron.
+# Install with: crontab -e   (or drop a file in /etc/cron.d/ using the
+# 6-field form that includes a user, as shown below)
+
+# --- user crontab (crontab -e) ---
+# Rotate every hour if app.log has grown past 10M, keep 14 copies, gzip them.
+0 * * * * /opt/linux-log-rotation/scripts/rotate_logs.sh -f /var/log/myapp/app.log -s 10M -n 14 -c >> /var/log/myapp/rotate.log 2>&1
+
+# --- /etc/cron.d/myapp-logrotate (needs a user field) ---
+0 * * * * root /opt/linux-log-rotation/scripts/rotate_logs.sh -f /var/log/myapp/app.log -s 10M -n 14 -c >> /var/log/myapp/rotate.log 2>&1
+
+# logrotate itself is normally already scheduled for you via:
+#   /etc/cron.daily/logrotate   (Debian/Ubuntu, RHEL/CentOS without systemd timers)
+# or
+#   logrotate.timer             (systemd-based distros, runs logrotate.service daily)
+# You don't need to add your own cron entry for /etc/logrotate.d/myapp.conf -
+# it rides along on that existing schedule.

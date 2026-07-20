@@ -1,0 +1,14 @@
+services:
+  log-rotation-demo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - MODE=logrotate   # or: custom
+    # Named volume so rotated files survive a container restart and are
+    # easy to inspect with: docker compose exec log-rotation-demo sh
+    volumes:
+      - demo-logs:/var/log/myapp
+
+volumes:
+  demo-logs:

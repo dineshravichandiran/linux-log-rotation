@@ -1,0 +1,19 @@
+# /etc/systemd/system/logrotate-myapp.timer
+#
+# Enable with:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now logrotate-myapp.timer
+#
+# Check status / next run:
+#   systemctl list-timers logrotate-myapp.timer
+
+[Unit]
+Description=Run myapp log rotation hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,5 @@
+*.log
+*.log.*
+*.gz
+/var/
+.DS_Store
