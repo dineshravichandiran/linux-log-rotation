@@ -135,4 +135,8 @@ Stop with `Ctrl+C`, then `docker compose down -v` to remove the demo volume.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Copyright (c) 2026 Dinesh Ravichandiran. All rights reserved.
+
+This code is made available for viewing on GitHub only. No permission is
+granted to use, copy, modify, or distribute it without express written
+consent from the copyright holder.
